@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeShield Scan</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>HomeShield Scan</h1>
+  <p>Find every device on your home network and spot the ones you don't recognise.</p>
+</header>
+
+<main>
+  <section class="scan">
+    <label for="network">Network to scan</label>
+    <div class="row">
+      <input id="network" value="192.168.1.0/24" spellcheck="false">
+      <button id="scanBtn">Start scan</button>
+      <button id="exportBtn" class="ghost" type="button" disabled>Export CSV</button>
+    </div>
+    <label class="check"><input type="checkbox" id="confirm"> This is my own network, or I have permission to scan it.</label>
+    <p class="empty">HomeShield checks devices on your private home network. Some phones and computers may not respond to discovery.</p>
+    <p id="error" class="error" role="alert"></p>
+    <div id="progress" hidden>
+      <div class="bar"><span id="barFill"></span></div>
+      <p id="progressText"></p>
+    </div>
+  </section>
+
+  <section id="summary" class="summary" hidden>
+    <div><b id="sDevices">0</b><span>devices found</span></div>
+    <div class="warn"><b id="sUnknown">0</b><span>unknown devices</span></div>
+    <div class="bad"><b id="sRisky">0</b><span>risky open ports</span></div>
+  </section>
+
+  <div class="columns">
+    <section>
+      <h2>Devices</h2>
+      <div id="devices" class="devices"><p class="empty">No scan yet. Confirm the network above and press Start scan.</p></div>
+    </section>
+    <aside>
+      <h2>Trusted devices</h2>
+      <ul id="trusted" class="trusted"></ul>
+    </aside>
+  </div>
+</main>
+<footer>Only scan networks you own. A scan shows suspicious signs, not who is behind them.</footer>
+<script src="app.js"></script>
+</body>
+</html>
