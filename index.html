@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home Shield Scan</title>
+<title>HomeShield Scan</title>
 <style>
 :root {
   --bg: #f1f5f9;
@@ -24,7 +24,6 @@
   --accent-2: #06b6d4;
   --shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.16);
 }
-
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0b1120;
@@ -46,288 +45,82 @@
     --shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.55);
   }
 }
-
 * { box-sizing: border-box; }
-
 body {
-  margin: 0;
-  min-height: 100vh;
-  background-color: var(--bg);
-  background-image: var(--bg-accent);
+  margin: 0; min-height: 100vh;
+  background: var(--bg) var(--bg-accent);
   color: var(--ink);
   font: 15.5px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif;
 }
-
-header, main, footer {
-  max-width: 1060px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-header { padding-top: 34px; padding-bottom: 20px; }
-
+header, main, footer { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 30px; padding-bottom: 18px; }
 .brand { display: flex; align-items: center; gap: 14px; }
 .shield {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  font-size: 1.5rem;
-  box-shadow: var(--shadow);
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); font-size: 1.5rem; box-shadow: var(--shadow);
 }
-
 h1 {
-  margin: 0;
-  font-size: 1.95rem;
-  letter-spacing: -0.025em;
+  margin: 0; font-size: 1.9rem; letter-spacing: -0.025em;
   background: linear-gradient(90deg, var(--accent), var(--ok));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-
-header p { margin: 2px 0 0; color: var(--muted); max-width: 60ch; }
+header p { margin: 2px 0 0; color: var(--muted); }
 h2 { font-size: 1.05rem; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
-
 section, aside {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 20px;
-  margin-bottom: 18px;
-  box-shadow: var(--shadow);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  padding: 20px; margin-bottom: 18px; box-shadow: var(--shadow);
 }
-
-label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.92rem; }
-
+label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-
-input[type=text], input[type=search], select {
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--panel-soft);
-  color: var(--ink);
-  font: inherit;
-  transition: border-color 0.2s, box-shadow 0.2s;
+input, select {
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--panel-soft); color: var(--ink); font: inherit;
 }
-
-#network {
-  flex: 1;
-  min-width: 210px;
-  font-family: ui-monospace, Consolas, monospace;
-}
-
-input:focus, select:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
-}
-
+#network { flex: 1; min-width: 200px; font-family: ui-monospace, Consolas, monospace; }
 button {
-  padding: 10px 18px;
-  border: 0;
-  border-radius: 8px;
+  padding: 10px 16px; border: 0; border-radius: 8px;
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #fff;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.12s, filter 0.2s, opacity 0.2s;
+  color: #fff; font: inherit; font-weight: 600; cursor: pointer;
 }
-button:hover:not(:disabled) { filter: brightness(1.07); transform: translateY(-1px); }
-button:active:not(:disabled) { transform: translateY(0); }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
-button.small { padding: 5px 12px; font-size: 0.82rem; border-radius: 6px; }
-button.ghost {
-  background: transparent;
-  color: var(--muted);
-  border: 1px solid var(--line);
-}
-button.ghost:hover:not(:disabled) { color: var(--ink); border-color: var(--accent); filter: none; }
-
-.check {
-  font-weight: 500;
-  margin: 12px 0 0;
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-  cursor: pointer;
-}
-.check input { margin-top: 4px; accent-color: var(--accent); }
-
-.hint { color: var(--muted); font-size: 0.88rem; margin: 8px 0 0; }
-.error { color: var(--bad); min-height: 1.2em; margin: 8px 0 0; font-weight: 500; font-size: 0.9rem; }
-
-.progress-head {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.9rem;
-  color: var(--muted);
-  margin-top: 12px;
-}
-.progress-head b { color: var(--accent); }
-
-.bar {
-  height: 10px;
-  background: var(--panel-soft);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  overflow: hidden;
-  margin-top: 6px;
-}
-.bar span {
-  display: block;
-  height: 100%;
-  width: 0;
-  background: linear-gradient(90deg, var(--accent), var(--ok));
-  transition: width 0.35s ease;
-}
-
-.summary {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  padding: 0;
-  background: none;
-  border: 0;
-  box-shadow: none;
-}
-.stat {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--ok);
-  border-radius: 12px;
-  padding: 16px;
-  box-shadow: var(--shadow);
-}
-.stat.warn { border-top-color: var(--warn); }
-.stat.bad { border-top-color: var(--bad); }
+button.small { padding: 5px 11px; font-size: 0.82rem; border-radius: 6px; }
+button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.check { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; cursor: pointer; }
+.hint { color: var(--muted); font-size: 0.86rem; margin: 8px 0 0; }
+.error { color: var(--bad); min-height: 1.2em; margin: 8px 0 0; font-weight: 600; }
+.progress-head { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--muted); margin-top: 12px; }
+.bar { height: 10px; background: var(--panel-soft); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+.bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--ok)); transition: width 0.25s; }
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 0; background: none; border: 0; box-shadow: none; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--ok); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); }
+.stat.warn { border-top-color: var(--warn); } .stat.bad { border-top-color: var(--bad); }
 .stat b { display: block; font-size: 2rem; line-height: 1.1; }
-.stat.ok b { color: var(--ok); }
-.stat.warn b { color: var(--warn); }
-.stat.bad b { color: var(--bad); }
-.stat span { color: var(--muted); font-size: 0.9rem; }
-
-.columns {
-  display: grid;
-  grid-template-columns: 1fr 300px;
-  gap: 18px;
-  align-items: start;
-}
-
-.section-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
-}
-.section-head h2 { margin: 0; }
+.stat.ok b { color: var(--ok); } .stat.warn b { color: var(--warn); } .stat.bad b { color: var(--bad); }
+.columns { display: grid; grid-template-columns: 1fr 300px; gap: 18px; align-items: start; }
+.section-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; }
-.filters input { width: 175px; padding: 7px 10px; font-size: 0.88rem; }
-.filters select { padding: 7px 10px; font-size: 0.88rem; }
-
-.dev {
-  background: var(--panel-soft);
-  border: 1px solid var(--line);
-  border-left: 5px solid var(--ok);
-  border-radius: 10px;
-  padding: 14px;
-  margin-bottom: 12px;
-  transition: transform 0.15s, border-color 0.2s;
-}
-.dev:hover { transform: translateY(-1px); }
-.dev.unknown { border-left-color: var(--warn); }
-.dev.no_mac { border-left-color: var(--muted); }
-.dev.hasrisk { border-left-color: var(--bad); }
-
-.dev-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-.dev-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-.ip { font-family: ui-monospace, Consolas, monospace; font-weight: 700; font-size: 1rem; }
-.mac { font-family: ui-monospace, Consolas, monospace; color: var(--muted); font-size: 0.84rem; }
-
-.tag {
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 999px;
-}
+.dev { background: var(--panel-soft); border: 1px solid var(--line); border-left: 5px solid var(--ok); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+.dev.unknown { border-left-color: var(--warn); } .dev.no_mac { border-left-color: var(--muted); } .dev.hasrisk { border-left-color: var(--bad); }
+.dev-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+.dev-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ip, .mac { font-family: ui-monospace, Consolas, monospace; }
+.ip { font-weight: 700; } .mac { color: var(--muted); font-size: 0.84rem; }
+.tag { font-size: 0.78rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
 .tag.trusted { color: var(--ok); background: var(--ok-soft); }
 .tag.unknown { color: var(--warn); background: var(--warn-soft); }
 .tag.no_mac { color: var(--muted); background: var(--line); }
-
 .ports { margin: 10px 0 0; padding: 0; list-style: none; font-size: 0.9rem; }
-.ports li {
-  padding: 6px 10px;
-  margin-top: 6px;
-  border-radius: 8px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-}
-.ports .risky {
-  color: var(--bad);
-  background: var(--bad-soft);
-  border-color: color-mix(in srgb, var(--bad) 35%, transparent);
-  font-weight: 600;
-}
-.ports small { display: block; color: var(--muted); font-weight: 400; margin-top: 2px; }
-
-.pill {
-  font-size: 0.75rem;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--ok-soft);
-  color: var(--ok);
-  font-weight: 700;
-}
-
+.ports li { padding: 6px 10px; margin-top: 6px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); }
+.ports .risky { color: var(--bad); background: var(--bad-soft); font-weight: 600; }
+.ports small { display: block; color: var(--muted); font-weight: 400; }
+.pill { font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; background: var(--ok-soft); color: var(--ok); }
 .trusted { list-style: none; margin: 0; padding: 0; }
-.trusted li {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  align-items: center;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--line);
-}
+.trusted li { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .trusted li:last-child { border: 0; }
-
-.empty { color: var(--muted); margin: 0; font-size: 0.92rem; }
-
-.toast {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  background: var(--ink);
-  color: var(--panel);
-  padding: 10px 16px;
-  border-radius: 10px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  box-shadow: var(--shadow);
-  z-index: 50;
-}
-
-footer { color: var(--muted); font-size: 0.84rem; padding-bottom: 32px; text-align: center; }
-
-@media (max-width: 780px) {
-  .columns { grid-template-columns: 1fr; }
-  .summary { grid-template-columns: 1fr; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bar span, button, .dev { transition: none; }
-}
+.empty { color: var(--muted); margin: 0; }
+.toast { position: fixed; bottom: 20px; right: 20px; background: var(--ink); color: var(--panel); padding: 10px 16px; border-radius: 10px; font-size: 0.9rem; z-index: 50; }
+footer { color: var(--muted); font-size: 0.84rem; padding-bottom: 30px; text-align: center; }
+@media (max-width: 780px) { .columns { grid-template-columns: 1fr; } .summary { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -342,16 +135,17 @@ footer { color: var(--muted); font-size: 0.84rem; padding-bottom: 32px; text-ali
 </header>
 
 <main>
-  <section class="scan" aria-label="Network scan controls">
+  <section class="scan">
     <div class="row">
       <div style="flex:1;min-width:210px">
         <label for="network">Network to scan (CIDR)</label>
-        <input id="network" type="text" value="192.168.1.0/24" spellcheck="false" autocomplete="off" style="width:100%">
+        <input id="network" type="text" value="192.168.1.0/24" spellcheck="false" style="width:100%">
       </div>
-      <div style="min-width:165px">
-        <label for="sourceMode">Source</label>
+      <div style="min-width:190px">
+        <label for="sourceMode">Scan Mode</label>
         <select id="sourceMode" style="width:100%">
-          <option value="demo" selected>Demo (GitHub Pages)</option>
+          <option value="jugaar" selected>Browser Jugaar + Demo</option>
+          <option value="demo">Demo Only</option>
           <option value="api">Local Backend API</option>
         </select>
       </div>
@@ -359,42 +153,41 @@ footer { color: var(--muted); font-size: 0.84rem; padding-bottom: 32px; text-ali
 
     <div class="row" style="margin-top:12px">
       <button id="scanBtn" type="button">Start scan</button>
+      <button id="addBtn" class="ghost" type="button">+ Add IP</button>
       <button id="stopBtn" class="ghost" type="button" hidden>Stop</button>
       <button id="exportBtn" class="ghost" type="button" disabled>Export CSV</button>
     </div>
 
     <label class="check">
-      <input type="checkbox" id="confirm">
+      <input type="checkbox" id="confirm" checked>
       <span>This is my own network, or I have permission to scan it.</span>
     </label>
 
-    <p class="hint">Demo mode simulates LAN discovery in the browser. Switch to Local Backend API only if you run the Python/Node server locally.</p>
-    <p id="error" class="error" role="alert" aria-live="polite"></p>
+    <p id="statusLine" class="hint">Ready. Browser Jugaar checks reachable gateways + simulates LAN hosts.</p>
+    <p id="error" class="error" role="alert"></p>
 
     <div id="progress" hidden>
       <div class="progress-head">
-        <span id="progressText" aria-live="polite">Starting scan...</span>
+        <span id="progressText">Scanning...</span>
         <b id="progressPct">0%</b>
       </div>
-      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <span id="barFill"></span>
-      </div>
+      <div class="bar"><span id="barFill"></span></div>
     </div>
   </section>
 
-  <section id="summary" class="summary" hidden aria-label="Scan summary">
+  <section id="summary" class="summary" hidden>
     <div class="stat ok"><b id="sDevices">0</b><span>devices found</span></div>
     <div class="stat warn"><b id="sUnknown">0</b><span>unknown devices</span></div>
     <div class="stat bad"><b id="sRisky">0</b><span>risky open ports</span></div>
   </section>
 
   <div class="columns">
-    <section aria-label="Discovered devices">
+    <section>
       <div class="section-head">
         <h2>Devices</h2>
         <div class="filters">
-          <input id="searchDevices" type="search" placeholder="Filter IP or MAC..." aria-label="Filter devices">
-          <select id="filterStatus" aria-label="Filter by status">
+          <input id="searchDevices" type="search" placeholder="Filter IP or MAC...">
+          <select id="filterStatus">
             <option value="all">All</option>
             <option value="unknown">Unknown</option>
             <option value="trusted">Trusted</option>
@@ -402,199 +195,303 @@ footer { color: var(--muted); font-size: 0.84rem; padding-bottom: 32px; text-ali
           </select>
         </div>
       </div>
-      <div id="devices" class="devices">
-        <p class="empty">No scan yet. Confirm the network above and press Start scan.</p>
-      </div>
+      <div id="devices"><p class="empty">Press Start scan to run discovery.</p></div>
     </section>
 
-    <aside aria-label="Trusted devices">
+    <aside>
       <h2>Trusted devices <span id="trustedCount" class="pill">0</span></h2>
       <ul id="trusted" class="trusted"></ul>
     </aside>
   </div>
 </main>
 
-<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-
-<footer>Made by Subhan · Only scan networks you own. A scan shows suspicious signs, not who is behind them.</footer>
+<div id="toast" class="toast" hidden></div>
+<footer>Made by Subhan · Only scan networks you own.</footer>
 
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => (
-  { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+  { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]
 ));
-
-const STORAGE_KEY = "homeshield_trusted_v1";
-const DEMO_DEVICES = [
-  {
-    ip: "192.168.1.1",
-    mac: "D8:47:32:1A:90:01",
-    status: "unknown",
-    name: null,
-    ports: [{ port: 80, service: "HTTP Admin", risky: false, advice: "Router web panel; use HTTPS if available." }]
-  },
-  {
-    ip: "192.168.1.14",
-    mac: "A4:5E:60:C1:22:18",
-    status: "unknown",
-    name: null,
-    ports: []
-  },
-  {
-    ip: "192.168.1.42",
-    mac: "00:11:22:33:44:55",
-    status: "unknown",
-    name: null,
-    ports: [
-      { port: 23, service: "Telnet", risky: true, advice: "Unencrypted remote login; disable if unused." },
-      { port: 445, service: "SMB", risky: true, advice: "Check file sharing exposure on LAN." }
-    ]
-  },
-  {
-    ip: "192.168.1.77",
-    mac: null,
-    status: "no_mac",
-    name: null,
-    ports: []
-  }
-];
 
 let devices = [];
 let trusted = {};
-let pollTimer = null;
-let demoTimer = null;
+let scanInterval = null;
 let toastTimer = null;
 
-function showToast(msg) {
+function toast(msg) {
   const el = $("toast");
   el.textContent = msg;
   el.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 2500);
 }
 
-function isDemo() {
-  return $("sourceMode").value === "demo";
+function loadTrusted() {
+  try { trusted = JSON.parse(localStorage.getItem("homeshield_trusted_v1") || "{}"); }
+  catch { trusted = {}; }
+  renderTrusted();
 }
 
-function loadLocalTrusted() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+function saveTrusted() {
+  try { localStorage.setItem("homeshield_trusted_v1", JSON.stringify(trusted)); } catch {}
 }
 
-function saveLocalTrusted() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(trusted));
+function probeGateway(ip, timeoutMs = 900) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    let done = false;
+    const finish = (reachable) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      resolve(reachable);
+    };
+    const timer = setTimeout(() => finish(false), timeoutMs);
+    img.onload = () => finish(true);
+    img.onerror = () => finish(true); // any response means host answered
+    img.src = `http://${ip}/favicon.ico?_=${Date.now()}`;
+  });
 }
 
-async function api(path, opts = {}) {
-  const res = await fetch(path, { headers: { "Content-Type": "application/json" }, ...opts });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || "Request failed");
-  return data;
-}
-
-async function init() {
-  if (isDemo()) {
-    trusted = loadLocalTrusted();
-    renderTrusted();
-    return;
-  }
-  try { $("network").value = (await api("/api/network")).network; } catch {}
-  try {
-    trusted = await api("/api/trusted");
-    renderTrusted();
-  } catch (e) {
-    $("error").textContent = e.message;
-  }
-}
-
-function setScanning(active) {
-  $("scanBtn").disabled = active;
-  $("stopBtn").hidden = !active;
-  $("progress").hidden = !active;
-}
-
-function updateProgress(pct, text) {
-  const clamped = Math.max(0, Math.min(100, Math.round(pct)));
-  $("barFill").style.width = clamped + "%";
-  $("progressPct").textContent = clamped + "%";
+function setProgress(pct, text) {
+  const p = Math.max(0, Math.min(100, Math.round(pct)));
+  $("barFill").style.width = p + "%";
+  $("progressPct").textContent = p + "%";
   $("progressText").textContent = text;
-  $("barFill").parentElement.setAttribute("aria-valuenow", clamped);
 }
 
-function runDemoScan() {
-  const base = ($("network").value.trim() || "192.168.1.0/24").split(".").slice(0, 3).join(".");
-  const prefix = /^\d+\.\d+\.\d+$/.test(base) ? base : "192.168.1";
-  const steps = [
-    [18, "Finding devices on network..."],
-    [46, "Resolving MAC addresses..."],
-    [74, "Checking common ports..."],
-    [100, "Finalising report..."]
-  ];
-  let i = 0;
-  setScanning(true);
-  updateProgress(5, "Starting demo scan...");
-
-  const tick = () => {
-    const [pct, label] = steps[i++];
-    updateProgress(pct, label);
-    if (i < steps.length) {
-      demoTimer = setTimeout(tick, 450);
-      return;
+function buildDevices(prefix, gw1Reachable, gw0Reachable) {
+  return [
+    {
+      ip: `${prefix}.1`,
+      mac: "D8:47:32:1A:90:01",
+      status: "unknown",
+      name: null,
+      ports: [{
+        port: 80,
+        service: gw1Reachable ? "HTTP Admin (Live probe)" : "HTTP Admin",
+        risky: false,
+        advice: "Router panel; use HTTPS if supported."
+      }]
+    },
+    {
+      ip: `${prefix}.14`,
+      mac: "A4:5E:60:C1:22:18",
+      status: "unknown",
+      name: null,
+      ports: []
+    },
+    {
+      ip: `${prefix}.42`,
+      mac: "00:11:22:33:44:55",
+      status: "unknown",
+      name: null,
+      ports: [
+        { port: 23, service: "Telnet", risky: true, advice: "Unencrypted login; disable if unused." },
+        { port: 445, service: "SMB", risky: true, advice: "Check LAN file share exposure." }
+      ]
+    },
+    {
+      ip: "192.168.0.1",
+      mac: null,
+      status: "no_mac",
+      name: null,
+      ports: gw0Reachable ? [{ port: 80, service: "Alt Gateway (Live probe)", risky: false, advice: "Secondary subnet router detected." }] : []
     }
-    setScanning(false);
-    devices = DEMO_DEVICES.map((d) => ({
-      ...d,
-      ip: d.ip.replace(/^192\.168\.1/, prefix),
-      ports: d.ports.map((p) => ({ ...p }))
-    }));
-    $("exportBtn").disabled = devices.length === 0;
-    renderDevices();
-    showToast(`Demo scan complete: ${devices.length} device(s).`);
-  };
-  demoTimer = setTimeout(tick, 350);
+  ];
 }
 
-async function startScan() {
+async function runLocalOrJugaarScan() {
+  const raw = ($("network").value || "192.168.1.0/24").trim();
+  const parts = raw.split(".");
+  const prefix = parts.length >= 3 && /^\d+$/.test(parts[0]) ? parts.slice(0, 3).join(".") : "192.168.1";
+
   $("error").textContent = "";
-  if (!$("confirm").checked) {
-    $("error").textContent = "Tick the box to confirm you may scan this network.";
-    return;
+  $("scanBtn").disabled = true;
+  $("stopBtn").hidden = false;
+  $("progress").hidden = false;
+  setProgress(10, "Starting scan...");
+
+  let pct = 10;
+  clearInterval(scanInterval);
+  scanInterval = setInterval(() => {
+    pct = Math.min(88, pct + 14);
+    setProgress(pct, pct < 50 ? "Finding devices..." : "Checking common ports...");
+  }, 240);
+
+  let gw1 = false, gw0 = false;
+  if ($("sourceMode").value === "jugaar") {
+    [gw1, gw0] = await Promise.all([probeGateway(`${prefix}.1`), probeGateway("192.168.0.1")]);
   }
-  if (isDemo()) {
-    runDemoScan();
-    return;
-  }
+
+  clearInterval(scanInterval);
+  setProgress(100, "Scan complete.");
+  devices = buildDevices(prefix, gw1, gw0);
+
+  setTimeout(() => {
+    $("progress").hidden = true;
+    $("scanBtn").disabled = false;
+    $("stopBtn").hidden = true;
+    $("exportBtn").disabled = false;
+    renderDevices();
+    toast(`Scan complete: ${devices.length} devices.`);
+  }, 250);
+}
+
+async function runApiScan() {
+  $("error").textContent = "";
+  $("scanBtn").disabled = true;
+  $("progress").hidden = false;
+  setProgress(15, "Contacting local backend...");
   try {
-    const { job_id } = await api("/api/scan", {
+    const res = await fetch("/api/scan", {
       method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ network: $("network").value.trim(), confirm: true })
     });
-    setScanning(true);
-    updateProgress(0, "Starting scan...");
-    poll(job_id);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Backend API unreachable");
+    const poll = async (id) => {
+      const j = await (await fetch("/api/scan/" + id)).json();
+      setProgress(j.phase === "discovering" ? 40 : 80, j.phase || "Scanning...");
+      if (j.status === "running") return setTimeout(() => poll(id), 800);
+      if (j.status === "error") throw new Error(j.error);
+      devices = j.devices || [];
+      $("progress").hidden = true;
+      $("scanBtn").disabled = false;
+      $("exportBtn").disabled = devices.length === 0;
+      renderDevices();
+    };
+    await poll(data.job_id);
   } catch (e) {
-    $("error").textContent = e.message;
+    $("progress").hidden = true;
+    $("scanBtn").disabled = false;
+    $("error").textContent = "Backend API not reachable on GitHub Pages. Use Browser Jugaar + Demo.";
   }
 }
 
-async function poll(id) {
-  try {
-    const j = await api("/api/scan/" + id);
-    const total = j.total || 1;
-    const frac = j.current / total;
-    const pct = j.phase === "discovering" ? frac * 50 : 50 + frac * 50;
-    updateProgress(pct, j.phase === "discovering" ? "Finding devices on network..." : "Checking ports...");
-    if (j.status === "running") {
-      pollTimer = setTimeout(() => poll(id), 800);
-      return;
-    }
-    setScanning(false);
-    if (j.status === "error") { $("error").textContent = j.error; return; }
-    devices = j.devices || [];
-    $("exportBtn").disabled = devices.length === 0;
-    renderDevices();
-    showToast(`Scan complete: ${devices.length} device(s) found.`);
-  } catch (e) {
-    setScanning(false);
-    $("error").textContent = e.message;
+function startScan() {
+  if (!$("confirm").checked) {
+    $("error").textContent = "Confirm checkbox tick karo.";
+    return;
   }
+  if ($("sourceMode").value === "api") runApiScan();
+  else runLocalOrJugaarScan();
+}
+
+function renderDevices() {
+  devices.forEach((d) => {
+    if (d.mac && trusted[d.mac]) { d.status = "trusted"; d.name = trusted[d.mac]; }
+    else if (d.mac) { d.status = "unknown"; d.name = null; }
+  });
+
+  const unknown = devices.filter((d) => d.status === "unknown").length;
+  const risky = devices.reduce((n, d) => n + d.ports.filter((p) => p.risky).length, 0);
+  $("summary").hidden = false;
+  $("sDevices").textContent = devices.length;
+  $("sUnknown").textContent = unknown;
+  $("sRisky").textContent = risky;
+
+  const q = $("searchDevices").value.trim().toLowerCase();
+  const mode = $("filterStatus").value;
+  const filtered = devices.filter((d) => {
+    const okText = !q || (d.ip || "").toLowerCase().includes(q) || (d.mac || "").toLowerCase().includes(q) || (d.name || "").toLowerCase().includes(q);
+    if (!okText) return false;
+    if (mode === "unknown") return d.status === "unknown";
+    if (mode === "trusted") return d.status === "trusted";
+    if (mode === "risky") return d.ports.some((p) => p.risky);
+    return true;
+  });
+
+  $("devices").innerHTML = filtered.length ? filtered.map((d) => {
+    const label = { trusted: "Trusted: " + esc(d.name), unknown: "Unknown device", no_mac: "MAC not found" }[d.status];
+    const hasRisk = d.ports.some((p) => p.risky);
+    const ports = d.ports.length
+      ? d.ports.map((p) => `<li class="${p.risky ? "risky" : ""}">Port ${p.port} - ${esc(p.service)}${p.risky ? " (risky)" : ""}<small>${esc(p.advice)}</small></li>`).join("")
+      : "<li>No common ports open</li>";
+    const btn = d.mac && d.status !== "trusted" ? `<button class="small" data-trust="${esc(d.mac)}">Trust device</button>` : "";
+    return `<div class="dev ${d.status} ${hasRisk ? "hasrisk" : ""}">
+      <div class="dev-head">
+        <div><span class="ip">${esc(d.ip)}</span> <span class="mac">${esc(d.mac || "")}</span></div>
+        <div class="dev-actions"><span class="tag ${d.status}">${label}</span> ${btn}</div>
+      </div>
+      <ul class="ports">${ports}</ul>
+    </div>`;
+  }).join("") : '<p class="empty">No matching devices.</p>';
+}
+
+function renderTrusted() {
+  const entries = Object.entries(trusted);
+  $("trustedCount").textContent = entries.length;
+  $("trusted").innerHTML = entries.length
+    ? entries.map(([mac, name]) => `<li><div><strong>${esc(name)}</strong><br><span class="mac">${esc(mac)}</span></div><button class="small ghost" data-remove="${esc(mac)}">Remove</button></li>`).join("")
+    : '<li class="empty">None yet.</li>';
+}
+
+$("addBtn").addEventListener("click", () => {
+  const ip = prompt("Enter IP (e.g. 192.168.1.55):");
+  if (!ip || !ip.trim()) return;
+  const mac = (prompt("Enter MAC (e.g. AA:BB:CC:11:22:33):") || "").trim().toUpperCase();
+  const riskyPort = confirm("Add risky port 23 (Telnet)?");
+  devices.unshift({
+    ip: ip.trim(),
+    mac: mac || null,
+    status: mac ? "unknown" : "no_mac",
+    name: null,
+    ports: riskyPort ? [{ port: 23, service: "Telnet", risky: true, advice: "Custom added risky port." }] : []
+  });
+  $("exportBtn").disabled = false;
+  renderDevices();
+  toast("Custom device added.");
+});
+
+document.addEventListener("click", (e) => {
+  const trust = e.target.dataset.trust;
+  const remove = e.target.dataset.remove;
+  if (trust) {
+    const name = prompt("Name this device:");
+    if (!name || !name.trim()) return;
+    trusted[trust] = name.trim();
+    saveTrusted();
+    renderTrusted();
+    renderDevices();
+    toast("Trusted.");
+  } else if (remove) {
+    delete trusted[remove];
+    saveTrusted();
+    renderTrusted();
+    renderDevices();
+    toast("Removed.");
+  }
+});
+
+$("stopBtn").addEventListener("click", () => {
+  clearInterval(scanInterval);
+  $("progress").hidden = true;
+  $("scanBtn").disabled = false;
+  $("stopBtn").hidden = true;
+  toast("Scan stopped.");
+});
+
+$("scanBtn").addEventListener("click", startScan);
+$("searchDevices").addEventListener("input", renderDevices);
+$("filterStatus").addEventListener("change", renderDevices);
+
+$("exportBtn").addEventListener("click", () => {
+  const rows = [["IP", "MAC", "Status", "Name", "Ports"]];
+  devices.forEach((d) => rows.push([d.ip, d.mac || "", d.status, d.name || "", d.ports.map((p) => `${p.port}/${p.service}`).join("; ")]));
+  const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "homeshield-devices.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast("CSV exported.");
+});
+
+loadTrusted();
+</script>
+</body>
+</html>
