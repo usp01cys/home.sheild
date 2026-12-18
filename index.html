@@ -3,56 +3,389 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HomeShield Scan</title>
-<link rel="stylesheet" href="style.css">
+<title>Home Shield Scan</title>
+<style>
+:root {
+  --bg: #f1f5f9;
+  --bg-accent: radial-gradient(circle at top right, #dbeafe 0%, transparent 45%),
+               radial-gradient(circle at top left, #ccfbf1 0%, transparent 40%);
+  --panel: #ffffff;
+  --panel-soft: #f8fafc;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #cbd5e1;
+  --ok: #0d9488;
+  --ok-soft: #ccfbf1;
+  --warn: #d97706;
+  --warn-soft: #fef3c7;
+  --bad: #dc2626;
+  --bad-soft: #fee2e2;
+  --accent: #2563eb;
+  --accent-2: #06b6d4;
+  --shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.16);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1120;
+    --bg-accent: radial-gradient(circle at top right, rgba(37, 99, 235, 0.22) 0%, transparent 45%),
+                 radial-gradient(circle at top left, rgba(13, 148, 136, 0.20) 0%, transparent 40%);
+    --panel: #111827;
+    --panel-soft: #1e293b;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --line: #273449;
+    --ok: #2dd4bf;
+    --ok-soft: rgba(45, 212, 191, 0.14);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.14);
+    --bad: #f87171;
+    --bad-soft: rgba(248, 113, 113, 0.15);
+    --accent: #3b82f6;
+    --accent-2: #22d3ee;
+    --shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.55);
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image: var(--bg-accent);
+  color: var(--ink);
+  font: 15.5px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+header, main, footer {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+header { padding-top: 34px; padding-bottom: 20px; }
+
+.brand { display: flex; align-items: center; gap: 14px; }
+.shield {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  font-size: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.95rem;
+  letter-spacing: -0.025em;
+  background: linear-gradient(90deg, var(--accent), var(--ok));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+header p { margin: 2px 0 0; color: var(--muted); max-width: 60ch; }
+h2 { font-size: 1.05rem; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+
+section, aside {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+
+label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.92rem; }
+
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+input[type=text], input[type=search], select {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-soft);
+  color: var(--ink);
+  font: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#network {
+  flex: 1;
+  min-width: 210px;
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+button {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s, filter 0.2s, opacity 0.2s;
+}
+button:hover:not(:disabled) { filter: brightness(1.07); transform: translateY(-1px); }
+button:active:not(:disabled) { transform: translateY(0); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.small { padding: 5px 12px; font-size: 0.82rem; border-radius: 6px; }
+button.ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+button.ghost:hover:not(:disabled) { color: var(--ink); border-color: var(--accent); filter: none; }
+
+.check {
+  font-weight: 500;
+  margin: 12px 0 0;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+.check input { margin-top: 4px; accent-color: var(--accent); }
+
+.hint { color: var(--muted); font-size: 0.88rem; margin: 8px 0 0; }
+.error { color: var(--bad); min-height: 1.2em; margin: 8px 0 0; font-weight: 500; font-size: 0.9rem; }
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 12px;
+}
+.progress-head b { color: var(--accent); }
+
+.bar {
+  height: 10px;
+  background: var(--panel-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent), var(--ok));
+  transition: width 0.35s ease;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--ok);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.stat.warn { border-top-color: var(--warn); }
+.stat.bad { border-top-color: var(--bad); }
+.stat b { display: block; font-size: 2rem; line-height: 1.1; }
+.stat.ok b { color: var(--ok); }
+.stat.warn b { color: var(--warn); }
+.stat.bad b { color: var(--bad); }
+.stat span { color: var(--muted); font-size: 0.9rem; }
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 18px;
+  align-items: start;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.section-head h2 { margin: 0; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.filters input { width: 175px; padding: 7px 10px; font-size: 0.88rem; }
+.filters select { padding: 7px 10px; font-size: 0.88rem; }
+
+.dev {
+  background: var(--panel-soft);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--ok);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 12px;
+  transition: transform 0.15s, border-color 0.2s;
+}
+.dev:hover { transform: translateY(-1px); }
+.dev.unknown { border-left-color: var(--warn); }
+.dev.no_mac { border-left-color: var(--muted); }
+.dev.hasrisk { border-left-color: var(--bad); }
+
+.dev-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.dev-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.ip { font-family: ui-monospace, Consolas, monospace; font-weight: 700; font-size: 1rem; }
+.mac { font-family: ui-monospace, Consolas, monospace; color: var(--muted); font-size: 0.84rem; }
+
+.tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.tag.trusted { color: var(--ok); background: var(--ok-soft); }
+.tag.unknown { color: var(--warn); background: var(--warn-soft); }
+.tag.no_mac { color: var(--muted); background: var(--line); }
+
+.ports { margin: 10px 0 0; padding: 0; list-style: none; font-size: 0.9rem; }
+.ports li {
+  padding: 6px 10px;
+  margin-top: 6px;
+  border-radius: 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.ports .risky {
+  color: var(--bad);
+  background: var(--bad-soft);
+  border-color: color-mix(in srgb, var(--bad) 35%, transparent);
+  font-weight: 600;
+}
+.ports small { display: block; color: var(--muted); font-weight: 400; margin-top: 2px; }
+
+.pill {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.trusted { list-style: none; margin: 0; padding: 0; }
+.trusted li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.trusted li:last-child { border: 0; }
+
+.empty { color: var(--muted); margin: 0; font-size: 0.92rem; }
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--ink);
+  color: var(--panel);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+  z-index: 50;
+}
+
+footer { color: var(--muted); font-size: 0.84rem; padding-bottom: 32px; text-align: center; }
+
+@media (max-width: 780px) {
+  .columns { grid-template-columns: 1fr; }
+  .summary { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar span, button, .dev { transition: none; }
+}
+</style>
 </head>
 <body>
 <header>
-  <h1>HomeShield Scan</h1>
-  <p>Find every device on your home network and spot the ones you don't recognise.</p>
+  <div class="brand">
+    <span class="shield" aria-hidden="true">🛡️</span>
+    <div>
+      <h1>HomeShield Scan</h1>
+      <p>Find every device on your home network and spot the ones you don't recognise.</p>
+    </div>
+  </div>
 </header>
 
 <main>
   <section class="scan" aria-label="Network scan controls">
     <div class="row">
-      <div class="field">
+      <div style="flex:1;min-width:210px">
         <label for="network">Network to scan (CIDR)</label>
-        <input id="network" value="192.168.1.0/24" inputmode="text" spellcheck="false" autocomplete="off">
+        <input id="network" type="text" value="192.168.1.0/24" spellcheck="false" autocomplete="off" style="width:100%">
       </div>
-      <div class="field">
-        <label for="mode">Scan source</label>
-        <select id="mode">
-          <option value="agent">Local Agent API</option>
-          <option value="demo">Demo Simulation</option>
+      <div style="min-width:165px">
+        <label for="sourceMode">Source</label>
+        <select id="sourceMode" style="width:100%">
+          <option value="demo" selected>Demo (GitHub Pages)</option>
+          <option value="api">Local Backend API</option>
         </select>
       </div>
-      <div class="actions">
-        <button id="scanBtn" type="button">Start scan</button>
-        <button id="stopBtn" class="ghost" type="button" hidden>Stop</button>
-        <button id="exportBtn" class="ghost" type="button" disabled>Export CSV</button>
-      </div>
+    </div>
+
+    <div class="row" style="margin-top:12px">
+      <button id="scanBtn" type="button">Start scan</button>
+      <button id="stopBtn" class="ghost" type="button" hidden>Stop</button>
+      <button id="exportBtn" class="ghost" type="button" disabled>Export CSV</button>
     </div>
 
     <label class="check">
       <input type="checkbox" id="confirm">
-      This is my own network, or I have permission to scan it.
+      <span>This is my own network, or I have permission to scan it.</span>
     </label>
 
-    <p class="empty">HomeShield checks devices on your private home network. Some phones and computers may not respond to discovery.</p>
+    <p class="hint">Demo mode simulates LAN discovery in the browser. Switch to Local Backend API only if you run the Python/Node server locally.</p>
     <p id="error" class="error" role="alert" aria-live="polite"></p>
 
     <div id="progress" hidden>
+      <div class="progress-head">
+        <span id="progressText" aria-live="polite">Starting scan...</span>
+        <b id="progressPct">0%</b>
+      </div>
       <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <span id="barFill"></span>
       </div>
-      <p id="progressText" aria-live="polite"></p>
     </div>
   </section>
 
   <section id="summary" class="summary" hidden aria-label="Scan summary">
-    <div><b id="sDevices">0</b><span>devices found</span></div>
-    <div class="warn"><b id="sUnknown">0</b><span>unknown devices</span></div>
-    <div class="bad"><b id="sRisky">0</b><span>risky open ports</span></div>
+    <div class="stat ok"><b id="sDevices">0</b><span>devices found</span></div>
+    <div class="stat warn"><b id="sUnknown">0</b><span>unknown devices</span></div>
+    <div class="stat bad"><b id="sRisky">0</b><span>risky open ports</span></div>
   </section>
 
   <div class="columns">
@@ -60,10 +393,11 @@
       <div class="section-head">
         <h2>Devices</h2>
         <div class="filters">
-          <input id="searchDevices" type="search" placeholder="Filter IP, MAC, vendor..." aria-label="Filter devices">
+          <input id="searchDevices" type="search" placeholder="Filter IP or MAC..." aria-label="Filter devices">
           <select id="filterStatus" aria-label="Filter by status">
             <option value="all">All</option>
-            <option value="unknown">Unknown only</option>
+            <option value="unknown">Unknown</option>
+            <option value="trusted">Trusted</option>
             <option value="risky">Risky ports</option>
           </select>
         </div>
@@ -74,13 +408,193 @@
     </section>
 
     <aside aria-label="Trusted devices">
-      <h2>Trusted devices</h2>
+      <h2>Trusted devices <span id="trustedCount" class="pill">0</span></h2>
       <ul id="trusted" class="trusted"></ul>
     </aside>
   </div>
 </main>
 
-<footer>Only scan networks you own. A scan shows suspicious signs, not who is behind them.</footer>
-<script src="app.js"></script>
-</body>
-</html>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<footer>Made by Subhan · Only scan networks you own. A scan shows suspicious signs, not who is behind them.</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => (
+  { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+));
+
+const STORAGE_KEY = "homeshield_trusted_v1";
+const DEMO_DEVICES = [
+  {
+    ip: "192.168.1.1",
+    mac: "D8:47:32:1A:90:01",
+    status: "unknown",
+    name: null,
+    ports: [{ port: 80, service: "HTTP Admin", risky: false, advice: "Router web panel; use HTTPS if available." }]
+  },
+  {
+    ip: "192.168.1.14",
+    mac: "A4:5E:60:C1:22:18",
+    status: "unknown",
+    name: null,
+    ports: []
+  },
+  {
+    ip: "192.168.1.42",
+    mac: "00:11:22:33:44:55",
+    status: "unknown",
+    name: null,
+    ports: [
+      { port: 23, service: "Telnet", risky: true, advice: "Unencrypted remote login; disable if unused." },
+      { port: 445, service: "SMB", risky: true, advice: "Check file sharing exposure on LAN." }
+    ]
+  },
+  {
+    ip: "192.168.1.77",
+    mac: null,
+    status: "no_mac",
+    name: null,
+    ports: []
+  }
+];
+
+let devices = [];
+let trusted = {};
+let pollTimer = null;
+let demoTimer = null;
+let toastTimer = null;
+
+function showToast(msg) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+}
+
+function isDemo() {
+  return $("sourceMode").value === "demo";
+}
+
+function loadLocalTrusted() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+
+function saveLocalTrusted() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(trusted));
+}
+
+async function api(path, opts = {}) {
+  const res = await fetch(path, { headers: { "Content-Type": "application/json" }, ...opts });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || "Request failed");
+  return data;
+}
+
+async function init() {
+  if (isDemo()) {
+    trusted = loadLocalTrusted();
+    renderTrusted();
+    return;
+  }
+  try { $("network").value = (await api("/api/network")).network; } catch {}
+  try {
+    trusted = await api("/api/trusted");
+    renderTrusted();
+  } catch (e) {
+    $("error").textContent = e.message;
+  }
+}
+
+function setScanning(active) {
+  $("scanBtn").disabled = active;
+  $("stopBtn").hidden = !active;
+  $("progress").hidden = !active;
+}
+
+function updateProgress(pct, text) {
+  const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+  $("barFill").style.width = clamped + "%";
+  $("progressPct").textContent = clamped + "%";
+  $("progressText").textContent = text;
+  $("barFill").parentElement.setAttribute("aria-valuenow", clamped);
+}
+
+function runDemoScan() {
+  const base = ($("network").value.trim() || "192.168.1.0/24").split(".").slice(0, 3).join(".");
+  const prefix = /^\d+\.\d+\.\d+$/.test(base) ? base : "192.168.1";
+  const steps = [
+    [18, "Finding devices on network..."],
+    [46, "Resolving MAC addresses..."],
+    [74, "Checking common ports..."],
+    [100, "Finalising report..."]
+  ];
+  let i = 0;
+  setScanning(true);
+  updateProgress(5, "Starting demo scan...");
+
+  const tick = () => {
+    const [pct, label] = steps[i++];
+    updateProgress(pct, label);
+    if (i < steps.length) {
+      demoTimer = setTimeout(tick, 450);
+      return;
+    }
+    setScanning(false);
+    devices = DEMO_DEVICES.map((d) => ({
+      ...d,
+      ip: d.ip.replace(/^192\.168\.1/, prefix),
+      ports: d.ports.map((p) => ({ ...p }))
+    }));
+    $("exportBtn").disabled = devices.length === 0;
+    renderDevices();
+    showToast(`Demo scan complete: ${devices.length} device(s).`);
+  };
+  demoTimer = setTimeout(tick, 350);
+}
+
+async function startScan() {
+  $("error").textContent = "";
+  if (!$("confirm").checked) {
+    $("error").textContent = "Tick the box to confirm you may scan this network.";
+    return;
+  }
+  if (isDemo()) {
+    runDemoScan();
+    return;
+  }
+  try {
+    const { job_id } = await api("/api/scan", {
+      method: "POST",
+      body: JSON.stringify({ network: $("network").value.trim(), confirm: true })
+    });
+    setScanning(true);
+    updateProgress(0, "Starting scan...");
+    poll(job_id);
+  } catch (e) {
+    $("error").textContent = e.message;
+  }
+}
+
+async function poll(id) {
+  try {
+    const j = await api("/api/scan/" + id);
+    const total = j.total || 1;
+    const frac = j.current / total;
+    const pct = j.phase === "discovering" ? frac * 50 : 50 + frac * 50;
+    updateProgress(pct, j.phase === "discovering" ? "Finding devices on network..." : "Checking ports...");
+    if (j.status === "running") {
+      pollTimer = setTimeout(() => poll(id), 800);
+      return;
+    }
+    setScanning(false);
+    if (j.status === "error") { $("error").textContent = j.error; return; }
+    devices = j.devices || [];
+    $("exportBtn").disabled = devices.length === 0;
+    renderDevices();
+    showToast(`Scan complete: ${devices.length} device(s) found.`);
+  } catch (e) {
+    setScanning(false);
+    $("error").textContent = e.message;
+  }
